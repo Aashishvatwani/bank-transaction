@@ -1,0 +1,212 @@
+.footer {
+    position: relative;
+    padding: 16rem 2rem 3rem;
+    background: linear-gradient(180deg, #0a0d12 0%, #050508 100%);
+    overflow: hidden;
+}
+
+/* Portal effect */
+.portal {
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 300px;
+    pointer-events: none;
+}
+
+.portalRing {
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--primary);
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: portalPulse 3s ease-in-out infinite;
+}
+
+@keyframes portalPulse {
+
+    0%,
+    100% {
+        transform: scale(0.5);
+        opacity: 0.5;
+        border-color: var(--primary);
+    }
+
+    50% {
+        transform: scale(1);
+        opacity: 0;
+        border-color: var(--accent);
+    }
+}
+
+.portalCore {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(20px);
+    animation: coreGlow 2s ease-in-out infinite;
+}
+
+@keyframes coreGlow {
+
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+}
+
+/* Content */
+.content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.brand {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.logo {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+}
+
+.tagline {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-style: italic;
+}
+
+/* Navigation */
+.nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 4rem;
+    text-align: center;
+}
+
+.navGroup h3 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.navGroup a {
+    display: block;
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 0.5rem 0;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.navGroup a:hover {
+    color: var(--accent);
+    transform: translateX(5px);
+}
+
+/* Bottom */
+.bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.copyright {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.molecules {
+    display: flex;
+    gap: 1rem;
+}
+
+.molecule {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--primary);
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--primary);
+    border-radius: 50px;
+    opacity: 0.5;
+    animation: moleculeFloat 3s ease-in-out infinite;
+}
+
+@keyframes moleculeFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: translateY(-5px);
+        opacity: 0.8;
+    }
+}
+
+/* Particles */
+.particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--primary);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--glow);
+    animation: particle-rise linear infinite;
+    opacity: 0.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .bottom {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+    }
+
+    .molecules {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}

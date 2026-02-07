@@ -1,0 +1,360 @@
+.gallery {
+    background: linear-gradient(180deg, #0d0d15 0%, var(--bg-dark) 100%);
+}
+
+.container {
+    display: flex;
+    gap: 3rem;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+/* Element grid */
+.elementGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+}
+
+/* 3D Glass cube */
+.elementCube {
+    position: relative;
+    width: 140px;
+    height: 160px;
+    cursor: pointer;
+    perspective: 800px;
+    transition: transform 0.3s ease;
+}
+
+.elementCube:hover {
+    transform: translateY(-10px);
+}
+
+.elementCube:hover .cubeGlow {
+    opacity: 0.6;
+}
+
+.cubeInner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform: rotateX(-5deg) rotateY(10deg);
+    transition: transform 0.3s ease;
+}
+
+.elementCube:hover .cubeInner {
+    transform: rotateX(-10deg) rotateY(15deg);
+}
+
+.cubeFront {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--element-color);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    box-shadow:
+        inset 0 0 30px rgba(255, 255, 255, 0.03),
+        0 0 20px color-mix(in srgb, var(--element-color) 20%, transparent);
+}
+
+.cubeTop {
+    position: absolute;
+    top: -8px;
+    left: 8px;
+    right: -8px;
+    height: 8px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+    border: 1px solid var(--element-color);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    transform: skewX(-45deg);
+    transform-origin: bottom left;
+    opacity: 0.5;
+}
+
+.cubeRight {
+    position: absolute;
+    top: 8px;
+    right: -8px;
+    bottom: -8px;
+    width: 8px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+    border: 1px solid var(--element-color);
+    border-left: none;
+    border-radius: 0 8px 8px 0;
+    transform: skewY(-45deg);
+    transform-origin: top left;
+    opacity: 0.5;
+}
+
+.cubeGlow {
+    position: absolute;
+    inset: -20px;
+    background: radial-gradient(ellipse at center, var(--element-color) 0%, transparent 70%);
+    opacity: 0.2;
+    filter: blur(20px);
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+/* Element content */
+.atomicNum {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-family: var(--font-mono);
+}
+
+.symbol {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--element-color);
+    font-family: var(--font-mono);
+    text-shadow: 0 0 20px var(--element-color);
+}
+
+.name {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 4px;
+}
+
+/* Mini atomic structure */
+.atomicStructure {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    opacity: 0.3;
+}
+
+.nucleus {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    background: var(--element-color);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--element-color);
+}
+
+.orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--element-color);
+    border-radius: 50%;
+    animation: rotate-slow 2s linear infinite;
+}
+
+.electron {
+    position: absolute;
+    top: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    background: var(--element-color);
+    border-radius: 50%;
+}
+
+/* Selected state */
+.elementCube.selected .cubeFront {
+    border-width: 2px;
+    box-shadow:
+        inset 0 0 40px rgba(255, 255, 255, 0.05),
+        0 0 40px color-mix(in srgb, var(--element-color) 40%, transparent);
+}
+
+/* Detail panel - Centered Modal Style */
+.detailPanel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 400px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: rgba(15, 15, 20, 0.95);
+    backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    padding: 2rem;
+    animation: zoomIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 1000;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.closeBtn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.closeBtn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.detailHeader {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.detailNumber {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-family: var(--font-mono);
+}
+
+.detailSymbol {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--element-color);
+    font-family: var(--font-mono);
+    text-shadow: 0 0 30px var(--element-color);
+    line-height: 1;
+}
+
+.detailName {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.detailInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.infoRow {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.875rem;
+}
+
+.infoRow span:first-child {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Large atomic model */
+.atomModel {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+}
+
+.modelNucleus {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    box-shadow: 0 0 20px currentColor;
+}
+
+.modelOrbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px solid;
+    border-radius: 50%;
+    animation: rotate-slow linear infinite;
+}
+
+.modelElectron {
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px currentColor;
+}
+
+@keyframes rotate-slow {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .detailPanel {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        border-radius: 24px 24px 0 0;
+        max-height: 60vh;
+        overflow-y: auto;
+        z-index: 100;
+    }
+
+    .elementGrid {
+        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+        gap: 1rem;
+    }
+
+    .elementCube {
+        width: 110px;
+        height: 130px;
+    }
+}

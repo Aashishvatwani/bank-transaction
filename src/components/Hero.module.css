@@ -1,0 +1,546 @@
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: background 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Particle field */
+.particleField {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bgParticle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: float 5s ease-in-out infinite;
+    filter: blur(1px);
+}
+
+/* Floating periodic elements */
+.floatingElements {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.3;
+}
+
+.floatingElement {
+    position: absolute;
+    width: 100px;
+    height: 120px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: float 6s ease-in-out infinite;
+    transition: all 0.5s ease;
+}
+
+.atomicNumber {
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-family: var(--font-mono);
+}
+
+.symbol {
+    font-size: 2.5rem;
+    font-weight: 700;
+    font-family: var(--font-mono);
+}
+
+.elementName {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 4px;
+}
+
+/* Content */
+.content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 2rem;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.badgeGlow {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    filter: blur(15px);
+    opacity: 0.5;
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.title {
+    font-size: clamp(3rem, 12vw, 8rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    color: #fff;
+}
+
+.subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: rgba(255, 255, 255, 0.6);
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    line-height: 1.6;
+    min-height: 4rem;
+}
+
+/* Typing effect */
+.typingText {
+    display: inline;
+}
+
+.cursor {
+    color: inherit;
+    font-weight: 300;
+    opacity: 0;
+    margin-left: 2px;
+    animation: none;
+}
+
+.cursor.visible {
+    opacity: 1;
+}
+
+/* Element selector */
+.elementSelector {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.elementBtn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    color: rgba(255, 255, 255, 0.7);
+    font-family: var(--font-primary);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: none !important;
+}
+
+.elementBtn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--btn-color);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 40px var(--btn-glow);
+}
+
+.elementBtn.active {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    border-color: var(--btn-color);
+    box-shadow: 0 0 30px var(--btn-glow), inset 0 0 20px rgba(255, 255, 255, 0.05);
+}
+
+.elementIcon {
+    font-size: 2rem;
+}
+
+.elementLabel {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* Bioluminescent fog */
+.bioFog {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    pointer-events: none;
+    opacity: 0.5;
+    transition: background 0.8s ease;
+}
+
+/* Scroll indicator */
+.scrollIndicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.75rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.scrollMouse {
+    width: 24px;
+    height: 36px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    position: relative;
+}
+
+.scrollWheel {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 8px;
+    border-radius: 2px;
+    animation: scroll-bounce 1.5s ease-in-out infinite;
+}
+
+@keyframes scroll-bounce {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    50% {
+        opacity: 0.3;
+        transform: translateX(-50%) translateY(10px);
+    }
+}
+
+/* ===== ELEMENT-SPECIFIC EFFECTS ===== */
+.elementEffects {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* Transition burst */
+.transitionBurst {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.burstParticle {
+    position: absolute;
+    border-radius: 50%;
+    animation: burst 1.5s ease-out forwards;
+}
+
+@keyframes burst {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(3) translate(var(--tx, 50px), var(--ty, -50px));
+        opacity: 0;
+    }
+}
+
+/* ===== FIRE EFFECTS ===== */
+.fireContainer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.flame {
+    position: absolute;
+    bottom: -20px;
+    width: 60px;
+    background: linear-gradient(to top, #ff4d00 0%, #ff8c00 30%, #ffcc00 60%, transparent 100%);
+    border-radius: 50% 50% 20% 20%;
+    filter: blur(8px);
+    animation: flameRise 0.8s ease-in-out infinite alternate;
+    transform-origin: bottom center;
+}
+
+.flame::before {
+    content: '';
+    position: absolute;
+    bottom: 10%;
+    left: 20%;
+    right: 20%;
+    height: 80%;
+    background: linear-gradient(to top, #fff 0%, #ffcc00 30%, transparent 100%);
+    border-radius: 50% 50% 20% 20%;
+    filter: blur(5px);
+}
+
+@keyframes flameRise {
+    0% {
+        transform: scaleY(1) scaleX(1);
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: scaleY(1.2) scaleX(0.9);
+        opacity: 1;
+    }
+}
+
+.fireGlow {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background: radial-gradient(ellipse at 50% 100%, rgba(255, 77, 0, 0.4) 0%, transparent 70%);
+    animation: fireGlowPulse 2s ease-in-out infinite;
+}
+
+@keyframes fireGlowPulse {
+
+    0%,
+    100% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* ===== WATER EFFECTS ===== */
+.waterContainer {
+    position: absolute;
+    inset: 0;
+}
+
+.droplet {
+    position: absolute;
+    top: -20px;
+    width: 8px;
+    height: 12px;
+    background: linear-gradient(180deg, #90e0ef 0%, #00b4d8 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: dropletFall 3s linear infinite;
+    box-shadow: 0 0 10px rgba(0, 180, 216, 0.5);
+}
+
+@keyframes dropletFall {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+    }
+}
+
+.waterWave {
+    position: absolute;
+    bottom: 0;
+    left: -50%;
+    right: -50%;
+    height: 100px;
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 180, 216, 0.2) 100%);
+    border-radius: 100% 100% 0 0;
+    animation: waveMove 4s ease-in-out infinite;
+}
+
+@keyframes waveMove {
+
+    0%,
+    100% {
+        transform: translateX(-10%) scaleY(1);
+    }
+
+    50% {
+        transform: translateX(10%) scaleY(1.2);
+    }
+}
+
+/* ===== EARTH EFFECTS ===== */
+.earthContainer {
+    position: absolute;
+    inset: 0;
+}
+
+.leaf {
+    position: absolute;
+    top: -30px;
+    animation: leafFall 8s linear infinite;
+    filter: drop-shadow(0 0 5px rgba(45, 198, 83, 0.5));
+}
+
+@keyframes leafFall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.earthGlow {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 150px;
+    background: radial-gradient(ellipse at 50% 100%, rgba(45, 198, 83, 0.3) 0%, transparent 70%);
+}
+
+/* ===== ELECTRIC EFFECTS ===== */
+.electricContainer {
+    position: absolute;
+    inset: 0;
+}
+
+.lightning {
+    position: absolute;
+    top: 0;
+    width: 4px;
+    height: 200px;
+    background: linear-gradient(180deg, #c77dff 0%, #9d4edd 50%, transparent 100%);
+    filter: blur(2px);
+    animation: lightningFlash 3s ease-in-out infinite;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 20%, 70% 25%, 100% 30%, 100% 50%,
+            60% 55%, 100% 60%, 100% 80%, 50% 85%, 100% 100%, 0% 100%);
+}
+
+@keyframes lightningFlash {
+
+    0%,
+    90%,
+    100% {
+        opacity: 0;
+    }
+
+    92%,
+    94%,
+    96% {
+        opacity: 1;
+    }
+
+    93%,
+    95% {
+        opacity: 0.3;
+    }
+}
+
+.electricArc {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    border: 2px solid rgba(157, 78, 221, 0.3);
+    border-radius: 50%;
+    animation: arcPulse 2s ease-in-out infinite;
+    box-shadow:
+        0 0 30px rgba(157, 78, 221, 0.3),
+        inset 0 0 30px rgba(157, 78, 221, 0.1);
+}
+
+@keyframes arcPulse {
+
+    0%,
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .floatingElements {
+        display: none;
+    }
+
+    .elementSelector {
+        gap: 0.5rem;
+    }
+
+    .elementBtn {
+        padding: 0.75rem 1rem;
+    }
+
+    .elementIcon {
+        font-size: 1.5rem;
+    }
+
+    .fireContainer,
+    .waterContainer,
+    .earthContainer,
+    .electricContainer {
+        opacity: 0.6;
+    }
+}

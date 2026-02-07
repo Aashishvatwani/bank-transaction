@@ -1,0 +1,390 @@
+.bioLab {
+    background: linear-gradient(180deg, #0a0a12 0%, #0d1117 100%);
+}
+
+.labContainer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.label {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-family: var(--font-mono);
+}
+
+/* DNA Helix */
+.dnaContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+}
+
+.dnaHelix {
+    position: relative;
+    width: 200px;
+    height: 400px;
+    perspective: 500px;
+    animation: dna-rotate 10s linear infinite;
+}
+
+.basePair {
+    position: absolute;
+    top: calc(var(--index) * 45px);
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    animation: basePairRotate 10s linear infinite;
+    animation-delay: calc(var(--index) * -1.25s);
+}
+
+@keyframes basePairRotate {
+    0% {
+        transform: rotateY(0deg);
+    }
+
+    100% {
+        transform: rotateY(360deg);
+    }
+}
+
+.baseLeft,
+.baseRight {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px var(--color);
+}
+
+.baseLabel {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1rem;
+    color: #000;
+}
+
+.connector {
+    flex: 1;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color) 0%, rgba(255, 255, 255, 0.3) 50%, var(--color) 100%);
+    margin: 0 5px;
+}
+
+/* Floating Cells */
+.cellsContainer {
+    position: relative;
+    min-height: 400px;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.cell {
+    position: absolute;
+    border-radius: 50%;
+    animation: cellFloat 8s ease-in-out infinite;
+}
+
+@keyframes cellFloat {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    25% {
+        transform: translate(10px, -15px) scale(1.05);
+    }
+
+    50% {
+        transform: translate(-5px, 10px) scale(0.95);
+    }
+
+    75% {
+        transform: translate(-15px, -5px) scale(1.02);
+    }
+}
+
+.cellMembrane {
+    position: absolute;
+    inset: 0;
+    border: 2px solid rgba(46, 213, 115, 0.4);
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 30% 30%, rgba(46, 213, 115, 0.15) 0%, transparent 70%);
+    box-shadow:
+        inset 0 0 30px rgba(46, 213, 115, 0.1),
+        0 0 20px rgba(46, 213, 115, 0.2);
+}
+
+.nucleus {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 35%;
+    height: 35%;
+    background: radial-gradient(ellipse at center, rgba(157, 78, 221, 0.6) 0%, rgba(157, 78, 221, 0.2) 100%);
+    border-radius: 50%;
+    border: 1px solid rgba(157, 78, 221, 0.5);
+    box-shadow: 0 0 20px rgba(157, 78, 221, 0.4);
+}
+
+.organelles {
+    position: absolute;
+    inset: 20%;
+}
+
+.organelle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: rgba(255, 107, 107, 0.5);
+    border-radius: 50%;
+    animation: organelleMove 3s ease-in-out infinite;
+}
+
+@keyframes organelleMove {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(5px, -5px);
+    }
+}
+
+/* Protein Chain - Enhanced 3D Folding */
+.proteinContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+}
+
+.proteinChain {
+    position: relative;
+    width: 220px;
+    height: 300px;
+    perspective: 800px;
+    transform-style: preserve-3d;
+}
+
+.proteinChain.folded {
+    animation: proteinCollapse 1s ease-out forwards;
+}
+
+@keyframes proteinCollapse {
+    0% {
+        transform: rotateX(0deg) rotateY(0deg);
+    }
+
+    100% {
+        transform: rotateX(15deg) rotateY(20deg);
+    }
+}
+
+/* Alpha helix backbone */
+.helixBackbone {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    height: 250px;
+}
+
+.helixSegment {
+    position: absolute;
+    width: 60px;
+    height: 8px;
+    background: var(--segment-color);
+    border-radius: 4px;
+    left: 50%;
+    top: calc(var(--segment-index) * 10px);
+    transform: translateX(-50%) rotateY(calc(var(--segment-index) * 30deg));
+    transform-origin: center;
+    animation: helixSpin 8s linear infinite;
+    animation-delay: calc(var(--segment-index) * -0.33s);
+    box-shadow: 0 0 10px var(--segment-color);
+    opacity: 0.7;
+}
+
+@keyframes helixSpin {
+    0% {
+        transform: translateX(-50%) rotateY(calc(var(--segment-index) * 30deg)) translateX(20px);
+    }
+
+    50% {
+        transform: translateX(-50%) rotateY(calc(var(--segment-index) * 30deg + 180deg)) translateX(-20px);
+    }
+
+    100% {
+        transform: translateX(-50%) rotateY(calc(var(--segment-index) * 30deg + 360deg)) translateX(20px);
+    }
+}
+
+.proteinChain.folded .helixSegment {
+    animation: helixFold 1.5s ease-out forwards;
+    animation-delay: calc(var(--segment-index) * 0.05s);
+}
+
+@keyframes helixFold {
+    0% {
+        transform: translateX(-50%) rotateY(calc(var(--segment-index) * 30deg)) translateX(20px);
+    }
+
+    100% {
+        transform: translateX(-50%) rotateY(calc(var(--segment-index) * 15deg)) translateX(5px) scaleX(0.6);
+        opacity: 0.9;
+    }
+}
+
+/* Amino acids */
+.aminoAcid {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    left: calc(50% + sin(var(--amino-index) * 0.8) * 50px);
+    top: calc(var(--amino-index) * 18px + 10px);
+    transform: translateX(-50%);
+    animation: aminoFloat 3s ease-in-out infinite;
+    animation-delay: var(--delay);
+}
+
+.aminoCore {
+    width: 100%;
+    height: 100%;
+    background: var(--amino-color);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--amino-color);
+    animation: aminoPulse 2s ease-in-out infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes aminoFloat {
+
+    0%,
+    100% {
+        transform: translateX(-50%) translateY(0);
+    }
+
+    50% {
+        transform: translateX(-50%) translateY(-5px);
+    }
+}
+
+@keyframes aminoPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.9;
+    }
+
+    50% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+.aminoBond {
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 15px;
+    background: linear-gradient(180deg, var(--amino-color) 0%, transparent 100%);
+}
+
+.proteinChain.folded .aminoAcid {
+    animation: aminoCollapse 1s ease-out forwards;
+    animation-delay: calc(var(--amino-index) * 0.05s);
+}
+
+@keyframes aminoCollapse {
+    0% {
+        left: calc(50% + sin(var(--amino-index) * 0.8) * 50px);
+        transform: translateX(-50%);
+    }
+
+    100% {
+        left: calc(50% + sin(var(--amino-index) * 0.5) * 25px);
+        transform: translateX(-50%) scale(0.9);
+    }
+}
+
+/* Hydrogen bonds - appear on fold */
+.hydrogenBonds {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.hBond {
+    position: absolute;
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 200, 100, 0.6) 50%, rgba(255, 255, 255, 0) 100%);
+    left: 50%;
+    top: calc(var(--bond-index) * 45px + 40px);
+    transform: translateX(-50%);
+    animation: hBondAppear 0.5s ease-out forwards;
+    animation-delay: calc(var(--bond-index) * 0.1s + 0.5s);
+    opacity: 0;
+}
+
+@keyframes hBondAppear {
+    0% {
+        opacity: 0;
+        width: 0;
+    }
+
+    100% {
+        opacity: 1;
+        width: 40px;
+    }
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .labContainer {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .dnaHelix {
+        height: 300px;
+    }
+
+    .cellsContainer {
+        min-height: 300px;
+    }
+
+    .proteinChain {
+        transform: scale(0.85);
+    }
+}

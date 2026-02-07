@@ -1,0 +1,650 @@
+.lab {
+    background: linear-gradient(180deg, var(--bg-dark) 0%, #0d0d15 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.lab.labActive {
+    animation: labFlash 0.5s ease-out;
+}
+
+@keyframes labFlash {
+    0% {
+        filter: brightness(1);
+    }
+
+    50% {
+        filter: brightness(1.2);
+    }
+
+    100% {
+        filter: brightness(1);
+    }
+}
+
+.labContainer {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+/* Apparatus Area - contains all lab equipment */
+.apparatusArea {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 3D Lab bench */
+.labBench {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 350px;
+    z-index: 0;
+}
+
+.benchSurface {
+    height: 12px;
+    background: linear-gradient(180deg, #3a3a4a 0%, #2a2a3a 100%);
+    border-radius: 3px;
+    box-shadow: 0 3px 20px rgba(0, 0, 0, 0.4);
+}
+
+.benchFront {
+    height: 50px;
+    background: linear-gradient(180deg, #252535 0%, #18181f 100%);
+    border-radius: 0 0 6px 6px;
+    box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.03);
+}
+
+/* Explosion layer */
+.explosionLayer {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.explosionParticle {
+    position: absolute;
+    border-radius: 50%;
+    animation: explode 1.5s ease-out forwards;
+    filter: blur(2px);
+}
+
+@keyframes explode {
+    0% {
+        transform: scale(0.5);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(2) translate(calc((var(--random, 0.5) - 0.5) * 150px), -80px);
+        opacity: 0;
+    }
+}
+
+.shockwave {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    border: 3px solid;
+    border-radius: 50%;
+    animation: shockwaveExpand 1s ease-out forwards;
+}
+
+@keyframes shockwaveExpand {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(10);
+        opacity: 0;
+    }
+}
+
+.glowBurst {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    filter: blur(30px);
+    animation: glowBurstAnim 1.5s ease-out forwards;
+}
+
+@keyframes glowBurstAnim {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.9;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(4);
+        opacity: 0;
+    }
+}
+
+/* Test tube wrappers - positioned absolutely */
+.tubeWrapper {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 5;
+}
+
+.tubeLeft {
+    left: calc(50% - 160px);
+    top: 30px;
+}
+
+.tubeRight {
+    right: calc(50% - 160px);
+    top: 30px;
+}
+
+.testTube {
+    width: 42px;
+    height: 150px;
+    background: linear-gradient(90deg,
+            rgba(255, 255, 255, 0.02) 0%,
+            rgba(255, 255, 255, 0.08) 45%,
+            rgba(255, 255, 255, 0.02) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 6px 6px 21px 21px;
+    position: relative;
+    overflow: visible;
+    transform-origin: bottom center;
+    transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+    transition-delay: var(--pour-delay);
+    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.02);
+}
+
+.tubeLeft .testTube {
+    transform-origin: bottom left;
+}
+
+.tubeRight .testTube {
+    transform-origin: bottom right;
+}
+
+.testTube.pouring {
+    transform: rotate(var(--pour-angle)) translateY(-15px);
+}
+
+.liquid {
+    position: absolute;
+    bottom: 0;
+    left: 1px;
+    right: 1px;
+    height: 55%;
+    border-radius: 0 0 20px 20px;
+    transition: height 0.9s ease;
+    overflow: hidden;
+}
+
+.testTube.pouring .liquid {
+    height: 12%;
+}
+
+/* Pouring stream - conical shape from tube mouth */
+.pourStream {
+    position: absolute;
+    top: -5px;
+    width: 0;
+    height: 0;
+    /* Conical shape - wide at top (tube mouth), narrow at bottom */
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 80px solid;
+    border-top-color: inherit;
+    opacity: 0.9;
+    filter: blur(0.5px);
+    animation: streamFlow 0.3s ease-in-out infinite;
+}
+
+/* Left tube - stream comes from right edge (tilted right) */
+.tubeLeft .pourStream {
+    right: -8px;
+    transform-origin: top center;
+    transform: rotate(-25deg);
+    /* Add gravity curve effect */
+    border-radius: 0 0 50% 50%;
+}
+
+/* Right tube - stream comes from left edge (tilted left) */
+.tubeRight .pourStream {
+    left: -8px;
+    transform-origin: top center;
+    transform: rotate(25deg);
+    border-radius: 0 0 50% 50%;
+}
+
+/* Droplets falling from stream */
+.pourStream::after {
+    content: '';
+    position: absolute;
+    top: 75px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 8px;
+    background: inherit;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    animation: dropletFall 0.4s ease-in infinite;
+    opacity: 0.8;
+}
+
+@keyframes streamFlow {
+
+    0%,
+    100% {
+        opacity: 0.85;
+        border-top-width: 80px;
+    }
+
+    50% {
+        opacity: 1;
+        border-top-width: 90px;
+    }
+}
+
+@keyframes dropletFall {
+    0% {
+        transform: translateX(-50%) translateY(0) scale(1);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateX(-50%) translateY(40px) scale(0.5);
+        opacity: 0;
+    }
+}
+
+.bubble {
+    position: absolute;
+    bottom: 10%;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    animation: bubble-rise 1.8s ease-in-out infinite;
+}
+
+@keyframes bubble-rise {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: translateY(-35px);
+        opacity: 0;
+    }
+}
+
+.tubeReflection {
+    position: absolute;
+    top: 4px;
+    left: 5px;
+    width: 5px;
+    height: 85%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, transparent 70%);
+    border-radius: 3px;
+}
+
+.tubeLabel {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-shadow: 0 0 8px currentColor;
+    margin-top: 0.3rem;
+}
+
+/* Beaker - centered */
+.beakerWrapper {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 4;
+}
+
+.beaker {
+    width: 90px;
+    height: 120px;
+    background: linear-gradient(90deg,
+            rgba(255, 255, 255, 0.02) 0%,
+            rgba(255, 255, 255, 0.07) 50%,
+            rgba(255, 255, 255, 0.02) 100%);
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    border-radius: 4px 4px 16px 16px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 0 25px rgba(255, 255, 255, 0.02);
+}
+
+.beaker::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: -4px;
+    right: -4px;
+    height: 8px;
+    background: linear-gradient(90deg,
+            rgba(255, 255, 255, 0.02) 0%,
+            rgba(255, 255, 255, 0.07) 50%,
+            rgba(255, 255, 255, 0.02) 100%);
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    border-radius: 3px;
+}
+
+.beaker.active {
+    box-shadow: 0 0 40px var(--glow), inset 0 0 25px rgba(255, 255, 255, 0.04);
+    transform: scale(1.02);
+}
+
+.beakerLiquid {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 0;
+    transition: height 1s ease;
+    border-radius: 0 0 14px 14px;
+}
+
+.beaker.active .beakerLiquid {
+    height: 50%;
+    animation: liquidBubble 0.35s ease-in-out infinite;
+}
+
+@keyframes liquidBubble {
+
+    0%,
+    100% {
+        transform: scaleY(1);
+    }
+
+    50% {
+        transform: scaleY(1.02);
+    }
+}
+
+.reactionGlow {
+    position: absolute;
+    bottom: 0;
+    left: -25%;
+    right: -25%;
+    height: 70%;
+    filter: blur(20px);
+    opacity: 0.35;
+    animation: reactionPulse 0.35s ease-in-out infinite;
+}
+
+@keyframes reactionPulse {
+
+    0%,
+    100% {
+        opacity: 0.25;
+    }
+
+    50% {
+        opacity: 0.45;
+    }
+}
+
+.beakerReflection {
+    position: absolute;
+    top: 4px;
+    left: 8px;
+    width: 10px;
+    height: 80%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, transparent 75%);
+    border-radius: 5px;
+}
+
+/* Vapor */
+.vaporContainer {
+    position: absolute;
+    top: -100px;
+    left: -25px;
+    right: -25px;
+    height: 130px;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.vapor {
+    position: absolute;
+    bottom: 0;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    filter: blur(12px);
+    opacity: 0.6;
+    animation: vapor-rise 2s ease-out infinite;
+}
+
+@keyframes vapor-rise {
+    0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.65;
+    }
+
+    100% {
+        transform: translateY(-110px) scale(1.6);
+        opacity: 0;
+    }
+}
+
+.productLabel {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    color: var(--accent);
+    text-shadow: 0 0 10px var(--glow);
+    font-weight: 600;
+}
+
+/* Burner - at bottom center */
+.burner {
+    position: absolute;
+    bottom: 62px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 3;
+}
+
+.burnerBase {
+    width: 80px;
+    height: 22px;
+    background: linear-gradient(180deg, #4a4a5a 0%, #2a2a3a 100%);
+    border-radius: 4px;
+    border: 1px solid #555;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+}
+
+.flame {
+    width: 45px;
+    height: 60px;
+    position: relative;
+    opacity: 0.2;
+    transition: opacity 0.3s, transform 0.3s;
+    margin-bottom: -3px;
+}
+
+.flame.flameActive {
+    opacity: 1;
+    transform: scaleY(1.1);
+}
+
+.flameInner {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 40px;
+    background: linear-gradient(180deg, #fff 0%, #00d4ff 25%, #ff9500 60%, #ff4500 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    filter: blur(1px);
+    animation: flicker 0.1s ease-in-out infinite alternate;
+}
+
+.flameOuter {
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 32px;
+    height: 48px;
+    background: linear-gradient(180deg, transparent 0%, rgba(255, 140, 0, 0.5) 35%, rgba(255, 70, 0, 0.7) 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    filter: blur(5px);
+    opacity: 0.65;
+    animation: flickerOuter 0.15s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+    0% {
+        transform: translateX(-50%) scaleY(1) scaleX(1);
+    }
+
+    100% {
+        transform: translateX(-50%) scaleY(0.88) scaleX(1.12);
+    }
+}
+
+@keyframes flickerOuter {
+    0% {
+        transform: translateX(-50%) scaleY(1) scaleX(1);
+        opacity: 0.65;
+    }
+
+    100% {
+        transform: translateX(-50%) scaleY(1.1) scaleX(0.9);
+        opacity: 0.45;
+    }
+}
+
+/* Controls - below apparatus */
+.controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1rem 0;
+}
+
+.reactionSelector {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.reactionBtn {
+    padding: 0.65rem 1.1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.7);
+    font-family: var(--font-primary);
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.reactionBtn:hover {
+    border-color: var(--color);
+    color: var(--color);
+    transform: translateY(-2px);
+}
+
+.reactionBtn.active {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: var(--color);
+    color: var(--color);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--color) 25%, transparent);
+}
+
+.mixBtn {
+    font-size: 1rem;
+    padding: 0.9rem 2.2rem;
+}
+
+.mixBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .apparatusArea {
+        height: 350px;
+    }
+
+    .tubeLeft {
+        left: calc(50% - 100px);
+    }
+
+    .tubeRight {
+        right: calc(50% - 100px);
+    }
+
+    .testTube {
+        width: 35px;
+        height: 120px;
+    }
+
+    .beaker {
+        width: 75px;
+        height: 100px;
+    }
+
+    .beakerWrapper {
+        bottom: 90px;
+    }
+
+    .burner {
+        bottom: 55px;
+    }
+
+    .labBench {
+        width: 280px;
+    }
+}

@@ -135,10 +135,19 @@ export default function ChatInterface() {
             <AnimatePresence>
                 {isChatOpen && (
                     <motion.div
-                        className={styles.chatPanel}
-                        initial={{ opacity: 0, scale: 0.1, y: 200, x: 100, rotate: 10 }}
-                        animate={{ opacity: 1, scale: 1, y: 0, x: 0, rotate: 0 }}
-                        exit={{ opacity: 0, scale: 0.1, y: 200, x: 100, rotate: 10 }}
+                        className={`${styles.chatPanel} ${activeView === 'hero' ? styles.heroMode : ''}`}
+                        initial={activeView === 'hero'
+                            ? { opacity: 0, scale: 0.9, x: '-50%', y: '-40%' }
+                            : { opacity: 0, scale: 0.1, y: 200, x: 100, rotate: 10 }
+                        }
+                        animate={activeView === 'hero'
+                            ? { opacity: 1, scale: 1, x: '-50%', y: '-50%' }
+                            : { opacity: 1, scale: 1, y: 0, x: 0, rotate: 0 }
+                        }
+                        exit={activeView === 'hero'
+                            ? { opacity: 0, scale: 0.9, x: '-50%', y: '-40%' }
+                            : { opacity: 0, scale: 0.1, y: 200, x: 100, rotate: 10 }
+                        }
                         transition={{ type: "spring", stiffness: 200, damping: 25 }}
                     >
                         <div className={styles.wingsOverlay} />
@@ -152,93 +161,110 @@ export default function ChatInterface() {
                                     </span>
                                 </div>
                             </div>
-                            {activeView === 'component' && (
+                            {activeView === 'component' ? (
                                 <button
                                     className={styles.backButton}
                                     onClick={switchToHero}
                                 >
                                     🏠 Home
                                 </button>
+                            ) : (
+                                <button
+                                    className={styles.backButton}
+                                    onClick={() => setChatOpen(false)}
+                                    aria-label="Close chat"
+                                >
+                                    ✕ Close
+                                </button>
                             )}
                         </div>
 
                         <div className={styles.messages}>
-                            {(!thread?.messages || thread.messages.length === 0) && (
-                                <div className={styles.welcome}>
-                                    <div className={styles.welcomeIcon}>🐦‍🔥</div>
-                                    <h4 className={styles.welcomeTitle}>I am the Phoenix.</h4>
-                                    <p className={styles.welcomeText}>
-                                        I can show you the building blocks of the universe. Ask me to:
-                                    </p>
-                                    <div className={styles.suggestions}>
-                                        <button className={styles.suggestionBtn} onClick={() => handleSuggestion('Show me the Periodic Table of Elements')}>
-                                            ⚛️ Show me the Periodic Table
-                                        </button>
-                                        <button className={styles.suggestionBtn} onClick={() => handleSuggestion('Help me balance a chemical equation')}>
-                                            ⚖️ Help me balance an equation
-                                        </button>
-                                        <button className={styles.suggestionBtn} onClick={() => handleSuggestion('Let me build a Water Molecule')}>
-                                            💧 Let me build a molecule
-                                        </button>
-                                        <button className={styles.suggestionBtn} onClick={() => handleSuggestion('Open the Reaction Lab to mix chemicals')}>
-                                            ⚗️ Open the Reaction Lab
-                                        </button>
-                                        <button className={styles.suggestionBtn} onClick={() => handleSuggestion('Show me how a Battery works')}>
-                                            🔋 Show me how a Battery works
-                                        </button>
-                                        <button className={styles.suggestionBtn} onClick={() => handleSuggestion('Show me DNA and Protein structures')}>
-                                            🧬 Show me DNA & Proteins
-                                        </button>
-                                    </div>
-                                </div>
-                            )}
+                            {(() => {
+                                const visibleMessages = thread?.messages?.filter(m => m.role !== 'system') || [];
+                                const hasVisibleMessages = visibleMessages.length > 0;
 
-                            {thread?.messages.map((message) => (
-                                <div
-                                    key={message.id}
-                                    className={`${styles.message} ${message.role === 'user' ? styles.user : styles.assistant}`}
-                                >
-                                    {message.role === 'assistant' && (
-                                        <span className={styles.messageAvatar}>🐦‍🔥</span>
-                                    )}
-                                    <div className={styles.messageContent}>
-                                        <div className={styles.markdownContent}>
-                                            <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                                                {(() => {
-                                                    const content = message.content;
-                                                    if (!content) return '';
-                                                    if (typeof content === 'string') return content;
-                                                    if (Array.isArray(content)) {
-                                                        return content.map(c => c.text || JSON.stringify(c)).join('\n');
-                                                    }
-                                                    if (typeof content === 'object') {
-                                                        return (content as any).text || JSON.stringify(content);
-                                                    }
-                                                    return String(content);
-                                                })()}
-                                            </ReactMarkdown>
-                                        </div>
-
-                                        {message.renderedComponent && (
-                                            <button
-                                                className={styles.reopenBtn}
-                                                onClick={() => handleReopen(message.id, message.renderedComponent)}
-                                            >
-                                                🔄 Open View
-                                            </button>
+                                return (
+                                    <>
+                                        {!hasVisibleMessages && (
+                                            <div className={styles.welcome}>
+                                                <div className={styles.welcomeIcon}>🐦‍🔥</div>
+                                                <h4 className={styles.welcomeTitle}>I am the Phoenix.</h4>
+                                                <p className={styles.welcomeText}>
+                                                    I can show you the building blocks of the universe. Ask me to:
+                                                </p>
+                                                <div className={styles.suggestions}>
+                                                    <button className={styles.suggestionBtn} onClick={() => handleSuggestion('Show me the Periodic Table of Elements')}>
+                                                        ⚛️ Show me the Periodic Table
+                                                    </button>
+                                                    <button className={styles.suggestionBtn} onClick={() => handleSuggestion('Help me balance a chemical equation')}>
+                                                        ⚖️ Help me balance an equation
+                                                    </button>
+                                                    <button className={styles.suggestionBtn} onClick={() => handleSuggestion('Let me build a Water Molecule')}>
+                                                        💧 Let me build a molecule
+                                                    </button>
+                                                    <button className={styles.suggestionBtn} onClick={() => handleSuggestion('Open the Reaction Lab to mix chemicals')}>
+                                                        ⚗️ Open the Reaction Lab
+                                                    </button>
+                                                    <button className={styles.suggestionBtn} onClick={() => handleSuggestion('Show me how a Battery works')}>
+                                                        🔋 Show me how a Battery works
+                                                    </button>
+                                                    <button className={styles.suggestionBtn} onClick={() => handleSuggestion('Show me DNA and Protein structures')}>
+                                                        🧬 Show me DNA & Proteins
+                                                    </button>
+                                                </div>
+                                            </div>
                                         )}
-                                    </div>
-                                </div>
-                            ))}
-                            {isPending && (
-                                <div className={`${styles.message} ${styles.assistant}`}>
-                                    <span className={styles.messageAvatar}>🐦‍🔥</span>
-                                    <div className={styles.messageContent}>
-                                        <span className={styles.typingDot}>.</span><span className={styles.typingDot}>.</span><span className={styles.typingDot}>.</span>
-                                    </div>
-                                </div>
-                            )}
-                            <div ref={messagesEndRef} />
+
+                                        {visibleMessages.map((message) => (
+                                            <div
+                                                key={message.id}
+                                                className={`${styles.message} ${message.role === 'user' ? styles.user : styles.assistant}`}
+                                            >
+                                                {message.role === 'assistant' && (
+                                                    <span className={styles.messageAvatar}>🐦‍🔥</span>
+                                                )}
+                                                <div className={styles.messageContent}>
+                                                    <div className={styles.markdownContent}>
+                                                        <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                                                            {(() => {
+                                                                const content = message.content;
+                                                                if (!content) return '';
+                                                                if (typeof content === 'string') return content;
+                                                                if (Array.isArray(content)) {
+                                                                    return content.map(c => c.type === 'text' ? c.text : '').join('\n');
+                                                                }
+                                                                if (typeof content === 'object') {
+                                                                    return (content as any).text || '';
+                                                                }
+                                                                return String(content);
+                                                            })()}
+                                                        </ReactMarkdown>
+                                                    </div>
+
+                                                    {message.renderedComponent && (
+                                                        <button
+                                                            className={styles.reopenBtn}
+                                                            onClick={() => handleReopen(message.id, message.renderedComponent)}
+                                                        >
+                                                            🔄 Open View
+                                                        </button>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        ))}
+                                        {isPending && (
+                                            <div className={`${styles.message} ${styles.assistant}`}>
+                                                <span className={styles.messageAvatar}>🐦‍🔥</span>
+                                                <div className={styles.messageContent}>
+                                                    <span className={styles.typingDot}>.</span><span className={styles.typingDot}>.</span><span className={styles.typingDot}>.</span>
+                                                </div>
+                                            </div>
+                                        )}
+                                        <div ref={messagesEndRef} />
+                                    </>
+                                );
+                            })()}
                         </div>
 
                         <form className={styles.inputArea} onSubmit={handleSubmit}>

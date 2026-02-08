@@ -3,14 +3,18 @@
 import { useState, useEffect, useRef } from 'react';
 import { ElementType, elementThemes, periodicElements } from '@/lib/elements';
 import styles from './Hero.module.css';
+import { useView } from '@/context/ViewContext';
 import { useTamboThreadInput } from '@tambo-ai/react';
+import MagicalBook from './MagicalBook';
 
 export default function Hero() {
     const { value, setValue, submit, isPending } = useTamboThreadInput();
+    const { setChatOpen } = useView();
 
     // Handler to directly trigger Tambo features (same pattern as ChatInterface.handleSuggestion)
     const handleFeature = (command: string) => {
         setValue(command);
+        setChatOpen(true);
         setTimeout(() => {
             submit();
         }, 100);
@@ -299,51 +303,8 @@ export default function Hero() {
                     )}
                 </p>
 
-                {/* Feature Cards - directly trigger Tambo features */}
-                <div className={styles.featureCards}>
-                    <div
-                        className={styles.featureCard}
-                        onClick={() => handleFeature('Show me the Periodic Table of Elements')}
-                    >
-                        <span className={styles.featureIcon}>⚛️</span>
-                        <span className={styles.featureLabel}>Periodic Table</span>
-                    </div>
-                    <div
-                        className={styles.featureCard}
-                        onClick={() => handleFeature('Help me balance a chemical equation')}
-                    >
-                        <span className={styles.featureIcon}>⚖️</span>
-                        <span className={styles.featureLabel}>Balance Equations</span>
-                    </div>
-                    <div
-                        className={styles.featureCard}
-                        onClick={() => handleFeature('Let me build a Water Molecule')}
-                    >
-                        <span className={styles.featureIcon}>💧</span>
-                        <span className={styles.featureLabel}>Build Molecules</span>
-                    </div>
-                    <div
-                        className={styles.featureCard}
-                        onClick={() => handleFeature('Open the Reaction Lab to mix chemicals')}
-                    >
-                        <span className={styles.featureIcon}>⚗️</span>
-                        <span className={styles.featureLabel}>Reaction Lab</span>
-                    </div>
-                    <div
-                        className={styles.featureCard}
-                        onClick={() => handleFeature('Show me how a Battery works')}
-                    >
-                        <span className={styles.featureIcon}>🔋</span>
-                        <span className={styles.featureLabel}>Battery Lab</span>
-                    </div>
-                    <div
-                        className={styles.featureCard}
-                        onClick={() => handleFeature('Show me DNA and Protein structures')}
-                    >
-                        <span className={styles.featureIcon}>🧬</span>
-                        <span className={styles.featureLabel}>DNA & Proteins</span>
-                    </div>
-                </div>
+                {/* Magical Spellbook - Hogwarts-style feature navigation */}
+                <MagicalBook onFeatureSelect={handleFeature} />
             </div>
 
             {/* Hero Chat Input - Fixed at Bottom Center */}
@@ -353,6 +314,7 @@ export default function Hero() {
                     onSubmit={(e) => {
                         e.preventDefault();
                         if (value.trim() && !isPending) {
+                            setChatOpen(true);
                             submit();
                         }
                     }}

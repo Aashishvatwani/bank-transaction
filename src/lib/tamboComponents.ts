@@ -10,6 +10,11 @@ import BiochemistryLab from '@/components/BiochemistryLab';
 // ============================================
 // TAMBO COMPONENT DEFINITIONS
 // These tell the AI which components it can use
+// 
+// IMPORTANT: This is a CHEMISTRY-FOCUSED APPLICATION.
+// All responses should be strictly related to chemistry, periodic elements,
+// molecular structures, chemical reactions, and lab safety.
+// Do not answer questions outside the chemistry domain.
 // ============================================
 
 export const tamboComponents = [

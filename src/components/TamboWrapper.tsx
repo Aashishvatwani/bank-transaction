@@ -1,5 +1,6 @@
 'use client';
 
+import { useMemo } from 'react';
 import { TamboProvider } from '@tambo-ai/react';
 import { tamboComponents, tamboTools } from '@/lib/tamboComponents';
 import ChatInterface from '@/components/ChatInterface';
@@ -23,16 +24,12 @@ export default function TamboWrapper({ children }: TamboWrapperProps) {
         );
     }
 
-    const systemPrompt = `You are Alchemy AI, an expert chemistry tutor. 
-1. You must ONLY answer questions related to chemistry. If a user asks about other topics, politely decline.
-2. When asked to balance an equation, use the EquationBalancer tool. If the equation is complex, CALCULATE the balanced coefficients yourself and pass them in the 'balancedData' prop.
-3. Be helpful, visual, and enthusiastic!`;
-
     return (
         <TamboProvider
             components={tamboComponents}
             tools={tamboTools}
             apiKey={apiKey}
+        // initialMessages={initialMessages}
         >
             <ViewProvider>
                 {children}

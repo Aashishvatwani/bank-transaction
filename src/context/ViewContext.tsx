@@ -28,7 +28,6 @@ export function ViewProvider({ children }: { children: ReactNode }) {
     const [isComponentFullscreen, setIsComponentFullscreen] = useState(false);
 
     const switchToHero = useCallback(() => {
-        if (activeView === 'hero') return;
         setIsTransitioning(true);
         setIsComponentFullscreen(false); // Reset fullscreen on exit
         setTimeout(() => {
@@ -36,8 +35,9 @@ export function ViewProvider({ children }: { children: ReactNode }) {
             setActiveComponent(null);
             setActiveComponentId(null);
             setIsTransitioning(false);
+            setChatOpen(false); // Also close chat when going home
         }, 500); // Allow exit animation
-    }, [activeView]);
+    }, []);
 
     const switchToComponent = useCallback((id: string, component: ReactNode) => {
         if (activeComponentId === id) return;

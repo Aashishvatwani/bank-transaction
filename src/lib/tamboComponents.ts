@@ -18,9 +18,13 @@ export const tamboComponents = [
         component: PeriodicGallery,
         description: `Interactive 3D periodic table gallery.
     USE WHEN: Starting a chemistry topic, exploring elements, or finding atomic details.
+    GAME MODE: Set mode='game' to start the "Element Hunt" where the user must find a specific element.
     SEQUENCING HINT: Good starting component. Can lead into MoleculeBuilder by selecting an element.
     visuals: 3D glass cards, atomic data.`,
-        propsSchema: z.object({}),
+        propsSchema: z.object({
+            mode: z.enum(['explore', 'game']).optional().describe('Set to "game" to start the Element Hunt quiz.'),
+            targetElementId: z.number().optional().describe('Atomic number of the element to find (for game mode). If omitted, random.'),
+        }),
     },
     {
         name: 'EquationBalancer',

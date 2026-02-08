@@ -4,15 +4,74 @@ import { useState } from 'react';
 import { periodicElements, Element } from '@/lib/elements';
 import styles from './PeriodicGallery.module.css';
 
-export default function PeriodicGallery() {
+export default function PeriodicGallery({ mode = 'explore', targetElementId }: { mode?: 'explore' | 'game', targetElementId?: number }) {
+    const [gameMode, setGameMode] = useState<'explore' | 'game'>(mode);
     const [selectedElement, setSelectedElement] = useState<Element | null>(null);
+    const [target, setTarget] = useState<Element | null>(
+        targetElementId ? periodicElements.find(e => e.atomicNumber === targetElementId) || null : null
+    );
+    const [score, setScore] = useState(0);
+    const [streak, setStreak] = useState(0);
+    const [feedback, setFeedback] = useState<'correct' | 'wrong' | null>(null);
+
+    // Start a new round
+    const startRound = () => {
+        const randomElement = periodicElements[Math.floor(Math.random() * periodicElements.length)];
+        setTarget(randomElement);
+        setFeedback(null);
+        setGameMode('game');
+    };
+
+    const handleElementClick = (element: Element) => {
+        if (gameMode === 'explore') {
+            setSelectedElement(element);
+            return;
+        }
+
+        if (!target) return;
+
+        if (element.atomicNumber === target.atomicNumber) {
+            // Correct!
+            setScore(s => s + 100 + (streak * 10));
+            setStreak(s => s + 1);
+            setFeedback('correct');
+            //confetti?
+            setTimeout(() => {
+                startRound();
+            }, 1500);
+        } else {
+            // Wrong
+            setStreak(0);
+            setFeedback('wrong');
+            setTimeout(() => setFeedback(null), 1000);
+        }
+    };
 
     return (
         <section className={`section ${styles.gallery}`}>
-            <h2 className="section-title">Periodic Elements Gallery</h2>
+            <h2 className="section-title">
+                {gameMode === 'game' ? '🕵️‍♂️ Element Hunt' : 'Periodic Elements Gallery'}
+            </h2>
             <p className="section-subtitle">
-                Explore atomic structures in holographic glass containers
+                {gameMode === 'game'
+                    ? `Find: ${target?.name} (${target?.category})`
+                    : 'Explore atomic structures in holographic glass containers'}
             </p>
+
+            {gameMode === 'game' && (
+                <div className={styles.gameStats}>
+                    <div className={styles.scoreBoard}>
+                        <span>Score: {score}</span>
+                        <span>Streak: 🔥 {streak}</span>
+                    </div>
+                    {feedback === 'correct' && <div className={styles.feedbackSuccess}>🎉 Correct! +{100 + (streak * 10)}</div>}
+                    {feedback === 'wrong' && <div className={styles.feedbackError}>❌ Try Again!</div>}
+                </div>
+            )}
+
+            {gameMode === 'explore' && (
+                <button className={styles.playBtn} onClick={startRound}>Make it a Game! 🎮</button>
+            )}
 
             <div className={styles.container}>
                 {/* Element grid */}
@@ -20,8 +79,8 @@ export default function PeriodicGallery() {
                     {periodicElements.map((element) => (
                         <div
                             key={element.symbol}
-                            className={`${styles.elementCube} ${selectedElement?.symbol === element.symbol ? styles.selected : ''}`}
-                            onClick={() => setSelectedElement(element)}
+                            className={`${styles.elementCube} ${selectedElement?.symbol === element.symbol ? styles.selected : ''} ${gameMode === 'game' && feedback === 'wrong' && selectedElement?.symbol === element.symbol ? styles.shake : ''}`}
+                            onClick={() => handleElementClick(element)}
                             style={{ '--element-color': element.color } as React.CSSProperties}
                         >
                             {/* Glass cube effect */}

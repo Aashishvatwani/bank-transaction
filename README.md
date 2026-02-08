@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🧪 AETHERIUM - Interactive Chemistry Learning Platform
 
-## Getting Started
+**Aetherium** is a Next.js 16 web application that transforms chemistry education into an immersive, magical experience. It combines AI-powered tutoring with stunning visual design and interactive simulations.
 
-First, run the development server:
+![Aetherium Hero](public/hero-screenshot.png)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## ✨ Key Features
+
+| Feature | Description |
+|---------|-------------|
+| **🐦‍🔥 Phoenix AI Tutor** | AI-powered chat interface (via Tambo) that explains chemistry concepts, balances equations, and guides users through experiments |
+| **⚛️ Periodic Table** | Interactive 3D element explorer with detailed information |
+| **💧 Molecule Builder** | 3D visualization tool to construct and explore molecular structures |
+| **⚗️ Reaction Lab** | Virtual laboratory to mix chemicals and observe reactions safely |
+| **🔋 Battery Simulator** | Educational tool showing how electrochemical cells work |
+| **🧬 DNA & Proteins** | Explore biochemistry with 3D models of genetic structures |
+| **⚖️ Equation Balancer** | AI-assisted chemical equation balancing tool |
+
+---
+
+## 🎨 Design Philosophy
+
+- **Elemental Themes** - Switch between Fire 🔥, Water 💧, Earth 🌿, and Electric ⚡ visual themes
+- **Magical Aesthetics** - Hogwarts-inspired spellbook navigation, magic wand cursor, and alchemical design elements
+- **Smooth Animations** - Framer Motion powered transitions and micro-interactions
+- **Dark Mode First** - Premium dark interface with vibrant accent colors
+
+---
+
+## 🛠️ Tech Stack
+
+- **Framework:** Next.js 16.1.6 (App Router + Turbopack)
+- **Styling:** CSS Modules + CSS Variables
+- **Animation:** Framer Motion
+- **3D Graphics:** Three.js / React Three Fiber
+- **AI Integration:** Tambo AI SDK (@tambo-ai/react)
+- **Language:** TypeScript
+
+---
+
+## 🚀 Getting Started
+
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/your-username/aetherium.git
+    cd aetherium
+    ```
+
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    # or
+    yarn install
+    ```
+
+3.  **Set up environment variables:**
+    Create a `.env` file in the root directory:
+    ```bash
+    NEXT_PUBLIC_TAMBO_API_KEY=your_api_key_here
+    ```
+
+4.  **Run the development server:**
+    ```bash
+    npm run dev
+    ```
+
+5.  **Open your browser:**
+    Navigate to [http://localhost:3000](http://localhost:3000) to explore the sanctuary of molecular magic! ✨
+
+---
+
+## 📁 Project Structure
+
+```
+src/
+├── app/           # Next.js App Router pages
+├── components/    # React components (Hero, ChatInterface, MagicalBook, etc.)
+├── context/       # React Context (ViewContext)
+├── lib/           # Shared utilities (elements, tamboComponents)
+└── styles/        # Global styles
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🤝 Contributing
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Contributions are welcome! Please feel free to submit a Pull Request.
 
-## Learn More
+## 📄 License
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is licensed under the MIT License.

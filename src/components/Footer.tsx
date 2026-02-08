@@ -42,7 +42,7 @@ export default function Footer() {
 
                 <div className={styles.bottom}>
                     <p className={styles.copyright}>
-                        © 2024 The Aetherium. Digital Alchemy in Progress.
+                        © 2026 The Aetherium. Digital Alchemy in Progress.
                     </p>
                     <div className={styles.molecules}>
                         {['H₂O', 'CO₂', 'O₂', 'NaCl'].map((molecule, i) => (
@@ -65,10 +65,10 @@ export default function Footer() {
                         key={i}
                         className={styles.particle}
                         style={{
-                            left: `${Math.random() * 100}%`,
+                            left: `${(i * 5) % 100}%`,
                             bottom: '0',
-                            animationDelay: `${Math.random() * 5}s`,
-                            animationDuration: `${5 + Math.random() * 5}s`,
+                            animationDelay: `${(i * 0.25) % 5}s`,
+                            animationDuration: `${5 + (i * 0.25) % 5}s`,
                         }}
                     />
                 ))}

@@ -157,7 +157,7 @@ export default function Hero() {
                                 style={{
                                     left: `${5 + i * 8}%`,
                                     animationDelay: `${i * 0.1}s`,
-                                    height: `${100 + Math.random() * 150}px`,
+                                    height: `${100 + (i * 13) % 150}px`,
                                 }}
                             />
                         ))}
@@ -173,9 +173,9 @@ export default function Hero() {
                                 key={i}
                                 className={styles.droplet}
                                 style={{
-                                    left: `${Math.random() * 100}%`,
-                                    animationDelay: `${Math.random() * 3}s`,
-                                    animationDuration: `${2 + Math.random() * 2}s`,
+                                    left: `${(i * 5) % 100}%`,
+                                    animationDelay: `${(i * 0.15) % 3}s`,
+                                    animationDuration: `${2 + (i * 0.1) % 2}s`,
                                 }}
                             />
                         ))}
@@ -192,9 +192,9 @@ export default function Hero() {
                                 key={i}
                                 className={styles.leaf}
                                 style={{
-                                    left: `${Math.random() * 100}%`,
-                                    animationDelay: `${Math.random() * 5}s`,
-                                    fontSize: `${16 + Math.random() * 16}px`,
+                                    left: `${(i * 7) % 100}%`,
+                                    animationDelay: `${(i * 0.33) % 5}s`,
+                                    fontSize: `${16 + (i * 1.1) % 16}px`,
                                 }}
                             >
                                 🍃
@@ -213,7 +213,7 @@ export default function Hero() {
                                 className={styles.lightning}
                                 style={{
                                     left: `${10 + i * 12}%`,
-                                    animationDelay: `${Math.random() * 3}s`,
+                                    animationDelay: `${(i * 0.4) % 3}s`,
                                 }}
                             />
                         ))}

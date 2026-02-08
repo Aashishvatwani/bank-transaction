@@ -13,12 +13,13 @@ export default function TamboWrapper({ children }: TamboWrapperProps) {
     const apiKey = process.env.NEXT_PUBLIC_TAMBO_API_KEY;
 
     // Render with or without Tambo based on API key
+    // IMPORTANT: ViewProvider must ALWAYS wrap children so useView() works
     if (!apiKey) {
         return (
-            <>
+            <ViewProvider>
                 {children}
                 <DemoModeChat />
-            </>
+            </ViewProvider>
         );
     }
 
@@ -64,11 +65,11 @@ The chat will then work with AI!`;
                 width: '60px',
                 height: '60px',
                 borderRadius: '50%',
-                background: 'linear-gradient(135deg, #9d4edd, #7b2cbf)',
+                background: 'linear-gradient(135deg, var(--primary, #ffb703), var(--secondary, #ff9f1c))',
                 border: 'none',
                 fontSize: '1.5rem',
                 cursor: 'pointer',
-                boxShadow: '0 4px 20px rgba(157, 78, 221, 0.4)',
+                boxShadow: '0 4px 20px var(--glow, rgba(255, 183, 3, 0.4))',
                 zIndex: 1000,
             }}
             aria-label="Open Chemistry AI Chat"
@@ -77,3 +78,4 @@ The chat will then work with AI!`;
         </button>
     );
 }
+

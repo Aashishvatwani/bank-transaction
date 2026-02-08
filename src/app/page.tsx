@@ -7,7 +7,8 @@ import ComponentDisplay from "@/components/ComponentDisplay";
 import { AnimatePresence, motion } from "framer-motion";
 
 function MainContent() {
-  const { activeView, activeComponent, isTransitioning } = useView();
+  // All hooks must be called at the top level, not inside JSX
+  const { activeView, activeComponent, isTransitioning, isChatOpen, isComponentFullscreen, switchToHero } = useView();
 
   return (
     <main className="min-h-screen bg-black text-white overflow-hidden relative">
@@ -33,16 +34,16 @@ function MainContent() {
               opacity: 1,
               scale: 1,
               // Shift layout when chat is open to create "split view"
-              marginRight: useView().isChatOpen && !useView().isComponentFullscreen ? '450px' : '0'
+              marginRight: isChatOpen && !isComponentFullscreen ? '450px' : '0'
             }}
             exit={{ opacity: 0, scale: 1.05 }}
             transition={{ duration: 0.5, ease: "easeInOut" }}
             className={`w-full h-screen relative z-10 p-4 pt-20 transition-all duration-500`}
-            style={{ width: useView().isChatOpen && !useView().isComponentFullscreen ? 'calc(100% - 450px)' : '100%' }}
+            style={{ width: isChatOpen && !isComponentFullscreen ? 'calc(100% - 450px)' : '100%' }}
           >
             <ComponentDisplay
               title="Interactive Laboratory"
-              onClose={() => useView().switchToHero()}
+              onClose={() => switchToHero()}
             >
               {activeComponent}
             </ComponentDisplay>
@@ -50,7 +51,7 @@ function MainContent() {
         )}
       </AnimatePresence>
 
-      {/* Footer is only shown on Hero for cleaner app feel, or always? User said "landing page there should be hero only". */}
+      {/* Footer is only shown on Hero for cleaner app feel */}
       {activeView === 'hero' && <Footer />}
     </main>
   );

@@ -3,10 +3,19 @@
 import { useState, useEffect, useRef } from 'react';
 import { ElementType, elementThemes, periodicElements } from '@/lib/elements';
 import styles from './Hero.module.css';
-import { useView } from '@/context/ViewContext';
+import { useTamboThreadInput } from '@tambo-ai/react';
 
 export default function Hero() {
-    const { setChatOpen } = useView();
+    const { value, setValue, submit, isPending } = useTamboThreadInput();
+
+    // Handler to directly trigger Tambo features (same pattern as ChatInterface.handleSuggestion)
+    const handleFeature = (command: string) => {
+        setValue(command);
+        setTimeout(() => {
+            submit();
+        }, 100);
+    };
+
     const [activeElement, setActiveElement] = useState<ElementType>('electric');
     const [effectParticles, setEffectParticles] = useState<{ id: number; x: number; y: number; size: number }[]>([]);
     const [isTransitioning, setIsTransitioning] = useState(false);
@@ -112,6 +121,26 @@ export default function Hero() {
                 background: theme.backgroundGradient,
             }}
         >
+            {/* Theme Switcher Header - Fixed at Top */}
+            <div className={styles.themeSwitcherHeader}>
+                <div className={styles.themeSwitcherInner}>
+                    {(Object.keys(elementThemes) as ElementType[]).map((element) => (
+                        <button
+                            key={element}
+                            className={`${styles.themeBtn} ${activeElement === element ? styles.active : ''}`}
+                            onClick={() => handleElementChange(element)}
+                            style={{
+                                '--btn-color': elementThemes[element].primaryColor,
+                                '--btn-glow': elementThemes[element].glowColor,
+                            } as React.CSSProperties}
+                            aria-label={`Switch to ${elementThemes[element].name} theme`}
+                        >
+                            <span className={styles.themeBtnIcon}>{elementThemes[element].icon}</span>
+                        </button>
+                    ))}
+                </div>
+            </div>
+
             {/* Element-specific effects layer */}
             <div className={`${styles.elementEffects} ${styles[activeElement]}`}>
                 {/* Fire flames */}
@@ -270,31 +299,81 @@ export default function Hero() {
                     )}
                 </p>
 
-                {/* Element selector */}
-                <div className={styles.elementSelector}>
-                    {(Object.keys(elementThemes) as ElementType[]).map((element) => (
-                        <button
-                            key={element}
-                            className={`${styles.elementBtn} ${activeElement === element ? styles.active : ''}`}
-                            onClick={() => handleElementChange(element)}
-                            style={{
-                                '--btn-color': elementThemes[element].primaryColor,
-                                '--btn-glow': elementThemes[element].glowColor,
-                            } as React.CSSProperties}
-                        >
-                            <span className={styles.elementIcon}>{elementThemes[element].icon}</span>
-                            <span className={styles.elementLabel}>{elementThemes[element].name}</span>
-                        </button>
-                    ))}
+                {/* Feature Cards - directly trigger Tambo features */}
+                <div className={styles.featureCards}>
+                    <div
+                        className={styles.featureCard}
+                        onClick={() => handleFeature('Show me the Periodic Table of Elements')}
+                    >
+                        <span className={styles.featureIcon}>⚛️</span>
+                        <span className={styles.featureLabel}>Periodic Table</span>
+                    </div>
+                    <div
+                        className={styles.featureCard}
+                        onClick={() => handleFeature('Help me balance a chemical equation')}
+                    >
+                        <span className={styles.featureIcon}>⚖️</span>
+                        <span className={styles.featureLabel}>Balance Equations</span>
+                    </div>
+                    <div
+                        className={styles.featureCard}
+                        onClick={() => handleFeature('Let me build a Water Molecule')}
+                    >
+                        <span className={styles.featureIcon}>💧</span>
+                        <span className={styles.featureLabel}>Build Molecules</span>
+                    </div>
+                    <div
+                        className={styles.featureCard}
+                        onClick={() => handleFeature('Open the Reaction Lab to mix chemicals')}
+                    >
+                        <span className={styles.featureIcon}>⚗️</span>
+                        <span className={styles.featureLabel}>Reaction Lab</span>
+                    </div>
+                    <div
+                        className={styles.featureCard}
+                        onClick={() => handleFeature('Show me how a Battery works')}
+                    >
+                        <span className={styles.featureIcon}>🔋</span>
+                        <span className={styles.featureLabel}>Battery Lab</span>
+                    </div>
+                    <div
+                        className={styles.featureCard}
+                        onClick={() => handleFeature('Show me DNA and Protein structures')}
+                    >
+                        <span className={styles.featureIcon}>🧬</span>
+                        <span className={styles.featureLabel}>DNA & Proteins</span>
+                    </div>
                 </div>
+            </div>
 
-                <div
-                    className={styles.heroBirdContainer}
-                    onClick={() => setChatOpen(true)}
+            {/* Hero Chat Input - Fixed at Bottom Center */}
+            <div className={styles.heroChatInputContainer}>
+                <form
+                    className={styles.heroChatInputWrapper}
+                    onSubmit={(e) => {
+                        e.preventDefault();
+                        if (value.trim() && !isPending) {
+                            submit();
+                        }
+                    }}
                 >
-                    <span className={styles.heroBirdIcon}>🐦‍🔥</span>
-                    <p className={styles.birdLabel}>Start Your Journey</p>
-                </div>
+                    <span className={styles.heroChatIcon}>🐦‍🔥</span>
+                    <input
+                        type="text"
+                        className={styles.heroChatInput}
+                        placeholder="Ask the Phoenix anything about chemistry..."
+                        value={value}
+                        onChange={(e) => setValue(e.target.value)}
+                        disabled={isPending}
+                    />
+                    <button
+                        type="submit"
+                        className={styles.heroChatBtn}
+                        disabled={isPending || !value.trim()}
+                    >
+                        {isPending ? '⏳' : '✨'}
+                    </button>
+                </form>
             </div>
 
             {/* Bioluminescent fog effect */}
@@ -304,14 +383,6 @@ export default function Hero() {
                     background: `radial-gradient(ellipse at 50% 100%, ${theme.glowColor} 0%, transparent 60%)`
                 }}
             />
-
-            {/* Scroll indicator */}
-            <div className={styles.scrollIndicator}>
-                <div className={styles.scrollMouse}>
-                    <div className={styles.scrollWheel} style={{ background: theme.primaryColor }} />
-                </div>
-                <span>Scroll to explore</span>
-            </div>
         </section>
     );
 }

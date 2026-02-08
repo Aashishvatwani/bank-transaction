@@ -85,40 +85,42 @@ export default function ChatInterface() {
 
     return (
         <>
-            {/* Flying Bird Avatar (Floating Button) - Toggles Chat */}
-            <motion.button
-                className={`${styles.chatButton} ${isChatOpen ? styles.active : ''}`}
-                onClick={() => {
-                    const newState = !isChatOpen;
-                    setChatOpen(newState);
-                    if (newState) {
-                        setIsComponentFullscreen(false); // Cleanly exit fullscreen when opening chat
-                    }
-                }}
-                aria-label="Chat with Alchemy AI"
-                animate={{
-                    y: [0, -10, 0], // Hovering animation
-                }}
-                transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                }}
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-            >
-                {isChatOpen ? (
-                    <span className={styles.closeIcon}>✕</span>
-                ) : (
-                    <div className={styles.birdAvatar}>
-                        <span className={styles.birdIcon}>🐦‍🔥</span> {/* Phoenix/Bird */}
-                        <span className={styles.birdGlow} />
-                    </div>
-                )}
-            </motion.button>
+            {/* Flying Bird Avatar (Floating Button) - Only show in component view, not hero */}
+            {activeView === 'component' && (
+                <motion.button
+                    className={`${styles.chatButton} ${isChatOpen ? styles.active : ''}`}
+                    onClick={() => {
+                        const newState = !isChatOpen;
+                        setChatOpen(newState);
+                        if (newState) {
+                            setIsComponentFullscreen(false); // Cleanly exit fullscreen when opening chat
+                        }
+                    }}
+                    aria-label="Chat with Alchemy AI"
+                    animate={{
+                        y: [0, -10, 0], // Hovering animation
+                    }}
+                    transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        ease: "easeInOut"
+                    }}
+                    whileHover={{ scale: 1.1 }}
+                    whileTap={{ scale: 0.9 }}
+                >
+                    {isChatOpen ? (
+                        <span className={styles.closeIcon}>✕</span>
+                    ) : (
+                        <div className={styles.birdAvatar}>
+                            <span className={styles.birdIcon}>🐦‍🔥</span> {/* Phoenix/Bird */}
+                            <span className={styles.birdGlow} />
+                        </div>
+                    )}
+                </motion.button>
+            )}
 
-            {/* Notification badge */}
-            {!isChatOpen && !thread?.messages.length && (
+            {/* Notification badge - Only in component view */}
+            {activeView === 'component' && !isChatOpen && !thread?.messages.length && (
                 <motion.div
                     className={styles.nudge}
                     initial={{ opacity: 0, x: 20 }}

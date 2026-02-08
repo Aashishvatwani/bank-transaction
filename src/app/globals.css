@@ -8,11 +8,11 @@
   --glass-border: rgba(255, 255, 255, 0.1);
   --glass-highlight: rgba(255, 255, 255, 0.15);
 
-  /* Default Element (Electric) */
-  --primary: #9d4edd;
-  --secondary: #7b2cbf;
-  --accent: #c77dff;
-  --glow: rgba(157, 78, 221, 0.6);
+  /* Default Element (Electric - Ion Gold) */
+  --primary: #ffb703;
+  --secondary: #ff9f1c;
+  --accent: #ffd166;
+  --glow: rgba(255, 183, 3, 0.45);
 
   /* Typography */
   --font-primary: 'Outfit', sans-serif;
@@ -48,10 +48,10 @@
 }
 
 [data-element="electric"] {
-  --primary: #9d4edd;
-  --secondary: #7b2cbf;
-  --accent: #c77dff;
-  --glow: rgba(157, 78, 221, 0.6);
+  --primary: #ffb703;
+  --secondary: #ff9f1c;
+  --accent: #ffd166;
+  --glow: rgba(255, 183, 3, 0.45);
 }
 
 * {

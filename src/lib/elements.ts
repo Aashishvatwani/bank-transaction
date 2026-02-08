@@ -47,12 +47,12 @@ export const elementThemes: Record<ElementType, ElementTheme> = {
   electric: {
     name: 'Electric',
     icon: '⚡',
-    primaryColor: '#9d4edd',
-    secondaryColor: '#7b2cbf',
-    accentColor: '#c77dff',
-    glowColor: 'rgba(157, 78, 221, 0.6)',
-    particleColors: ['#9d4edd', '#7b2cbf', '#c77dff', '#e0aaff'],
-    backgroundGradient: 'radial-gradient(ellipse at center, rgba(157, 78, 221, 0.15) 0%, rgba(15, 10, 25, 0.95) 70%)',
+    primaryColor: '#ffb703',
+    secondaryColor: '#ff9f1c',
+    accentColor: '#ffd166',
+    glowColor: 'rgba(255, 183, 3, 0.45)',
+    particleColors: ['#ffb703', '#ff9f1c', '#ffd166', '#ffc43d'],
+    backgroundGradient: 'radial-gradient(ellipse at center, rgba(255, 183, 3, 0.15) 0%, rgba(25, 20, 10, 0.95) 70%)',
   },
 };
 

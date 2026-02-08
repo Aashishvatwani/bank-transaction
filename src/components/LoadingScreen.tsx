@@ -1,7 +1,41 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import styles from './LoadingScreen.module.css';
+
+// Pre-generate particle positions to avoid hydration mismatch
+function generateParticlePositions(count: number) {
+    return Array.from({ length: count }, (_, i) => ({
+        id: i,
+        left: (i * 17 + 5) % 100,  // Deterministic spread
+        top: (i * 23 + 10) % 100,
+        delay: (i * 0.15) % 3,
+        duration: 3 + (i * 0.1) % 2,
+    }));
+}
+
+function generateBubblePositions(count: number) {
+    return Array.from({ length: count }, (_, i) => ({
+        id: i,
+        left: 15 + (i * 9) % 70,
+        delay: (i * 0.25) % 2,
+        duration: 1 + (i * 0.2) % 1.5,
+        size: 6 + (i * 1.3) % 10,
+    }));
+}
+
+function generateVaporPositions(count: number) {
+    return Array.from({ length: count }, (_, i) => ({
+        id: i,
+        left: 20 + (i * 10) % 60,
+        delay: (i * 0.33) % 2,
+    }));
+}
+
+// Static positions - same on server and client
+const PARTICLE_POSITIONS = generateParticlePositions(20);
+const BUBBLE_POSITIONS = generateBubblePositions(8);
+const VAPOR_POSITIONS = generateVaporPositions(6);
 
 export default function LoadingScreen() {
     const [isLoading, setIsLoading] = useState(true);
@@ -20,7 +54,7 @@ export default function LoadingScreen() {
 
         let currentProgress = 0;
         const interval = setInterval(() => {
-            currentProgress += Math.random() * 15 + 5;
+            currentProgress += 10 + Math.random() * 10; // Random only in useEffect (client-side)
             if (currentProgress >= 100) {
                 currentProgress = 100;
                 setProgress(100);
@@ -48,17 +82,17 @@ export default function LoadingScreen() {
 
     return (
         <div className={styles.loadingScreen}>
-            {/* Background particles */}
+            {/* Background particles - using static positions */}
             <div className={styles.particles}>
-                {[...Array(20)].map((_, i) => (
+                {PARTICLE_POSITIONS.map((p) => (
                     <div
-                        key={i}
+                        key={p.id}
                         className={styles.particle}
                         style={{
-                            left: `${Math.random() * 100}%`,
-                            top: `${Math.random() * 100}%`,
-                            animationDelay: `${Math.random() * 3}s`,
-                            animationDuration: `${3 + Math.random() * 2}s`,
+                            left: `${p.left}%`,
+                            top: `${p.top}%`,
+                            animationDelay: `${p.delay}s`,
+                            animationDuration: `${p.duration}s`,
                         }}
                     />
                 ))}
@@ -70,17 +104,17 @@ export default function LoadingScreen() {
                 <div className={styles.beaker}>
                     <div className={styles.beakerBody}>
                         <div className={styles.liquid}>
-                            {/* Bubbles */}
-                            {[...Array(8)].map((_, i) => (
+                            {/* Bubbles - using static positions */}
+                            {BUBBLE_POSITIONS.map((b) => (
                                 <div
-                                    key={i}
+                                    key={b.id}
                                     className={styles.bubble}
                                     style={{
-                                        left: `${15 + Math.random() * 70}%`,
-                                        animationDelay: `${Math.random() * 2}s`,
-                                        animationDuration: `${1 + Math.random() * 1.5}s`,
-                                        width: `${6 + Math.random() * 10}px`,
-                                        height: `${6 + Math.random() * 10}px`,
+                                        left: `${b.left}%`,
+                                        animationDelay: `${b.delay}s`,
+                                        animationDuration: `${b.duration}s`,
+                                        width: `${b.size}px`,
+                                        height: `${b.size}px`,
                                     }}
                                 />
                             ))}
@@ -89,15 +123,15 @@ export default function LoadingScreen() {
                     </div>
                     <div className={styles.beakerNeck} />
 
-                    {/* Vapor rising */}
+                    {/* Vapor rising - using static positions */}
                     <div className={styles.vaporContainer}>
-                        {[...Array(6)].map((_, i) => (
+                        {VAPOR_POSITIONS.map((v) => (
                             <div
-                                key={i}
+                                key={v.id}
                                 className={styles.vapor}
                                 style={{
-                                    left: `${20 + Math.random() * 60}%`,
-                                    animationDelay: `${Math.random() * 2}s`,
+                                    left: `${v.left}%`,
+                                    animationDelay: `${v.delay}s`,
                                 }}
                             />
                         ))}
@@ -140,3 +174,4 @@ export default function LoadingScreen() {
         </div>
     );
 }
+

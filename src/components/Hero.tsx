@@ -3,8 +3,10 @@
 import { useState, useEffect, useRef } from 'react';
 import { ElementType, elementThemes, periodicElements } from '@/lib/elements';
 import styles from './Hero.module.css';
+import { useView } from '@/context/ViewContext';
 
 export default function Hero() {
+    const { setChatOpen } = useView();
     const [activeElement, setActiveElement] = useState<ElementType>('electric');
     const [effectParticles, setEffectParticles] = useState<{ id: number; x: number; y: number; size: number }[]>([]);
     const [isTransitioning, setIsTransitioning] = useState(false);
@@ -286,9 +288,13 @@ export default function Hero() {
                     ))}
                 </div>
 
-                <button className="glow-btn" style={{ marginTop: '2rem' }}>
-                    Begin Your Journey
-                </button>
+                <div
+                    className={styles.heroBirdContainer}
+                    onClick={() => setChatOpen(true)}
+                >
+                    <span className={styles.heroBirdIcon}>🐦‍🔥</span>
+                    <p className={styles.birdLabel}>Start Your Journey</p>
+                </div>
             </div>
 
             {/* Bioluminescent fog effect */}

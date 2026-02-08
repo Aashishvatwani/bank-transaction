@@ -544,3 +544,39 @@
         opacity: 0.6;
     }
 }
+
+/* Hero Bird Trigger */
+.heroBirdContainer {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    animation: fadeIn 1s ease-out 1s backwards;
+    /* Delay appearance */
+}
+
+.heroBirdContainer:hover {
+    transform: scale(1.1);
+}
+
+.heroBirdIcon {
+    font-size: 4rem;
+    filter: drop-shadow(0 0 20px rgba(255, 100, 0, 0.6));
+    animation: float 3s ease-in-out infinite;
+}
+
+.birdLabel {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+    transition: color 0.3s ease;
+}
+
+.heroBirdContainer:hover .birdLabel {
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}

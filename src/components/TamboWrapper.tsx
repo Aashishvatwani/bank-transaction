@@ -3,6 +3,7 @@
 import { TamboProvider } from '@tambo-ai/react';
 import { tamboComponents, tamboTools } from '@/lib/tamboComponents';
 import ChatInterface from '@/components/ChatInterface';
+import { ViewProvider } from '@/context/ViewContext';
 
 interface TamboWrapperProps {
     children: React.ReactNode;
@@ -32,8 +33,10 @@ export default function TamboWrapper({ children }: TamboWrapperProps) {
             tools={tamboTools}
             apiKey={apiKey}
         >
-            {children}
-            <ChatInterface />
+            <ViewProvider>
+                {children}
+                <ChatInterface />
+            </ViewProvider>
         </TamboProvider>
     );
 }

@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@tambo-ai/react": "^0.74.1",
+    "framer-motion": "^12.33.0",
     "next": "16.1.6",
     "quansync": "^0.2.11",
     "react": "19.2.3",
